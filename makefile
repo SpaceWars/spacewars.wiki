@@ -7,6 +7,7 @@ FILES = $(wildcard conteudo/*.tex)
 FILES := $(filter-out conteudo/commit_log.tex,  $(FILES))
 FILES := $(filter-out conteudo/historico.tex,  $(FILES))
 FILES := $(filter-out conteudo/gpl-3.0.tex,  $(FILES))
+FILES := $(filter-out conteudo/conteudo.tex,  $(FILES))
 # Markdown files
 MD_FILES = ${FILES:.tex=.md}
 
@@ -69,6 +70,7 @@ optimize: do
 	@echo "Informações do arquivo gerado:" $(notdir $(PWD)).pdf
 	pdfinfo "$(notdir $(PWD)).pdf"
 	rm -rf main.pdf
+	rm conteudo/*.md
 	
 # Limpa qualquer sujeira que reste após compilação
 # Útil que objetos de linguagens são incluidos e ficam relatando erros após retirados.
@@ -113,7 +115,7 @@ configure:
 %.md : %.tex
 	@echo "Índice:\n--------\n" > _Sidebar.md
 	@echo "Updating " $@
-	# pandoc -s $^ -o $@
+	pandoc -s $^ -o $@ -t markdown_github
 	@echo "[$(notdir $*)]($*)" >> _Sidebar.md
 
 
