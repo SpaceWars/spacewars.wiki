@@ -1,7 +1,16 @@
 # É só escrever o comando "make". Entro com "make clean" para limpar a sujeira e
 # "make buildclean" para deletar o pdf
 
-all: clean history optimize
+#Define content
+FILES = $(wildcard conteudo/*.tex)
+#Filter
+FILES := $(filter-out conteudo/commit_log.tex,  $(FILES))
+FILES := $(filter-out conteudo/historico.tex,  $(FILES))
+FILES := $(filter-out conteudo/gpl-3.0.tex,  $(FILES))
+# Markdown files
+MD_FILES = ${FILES:.tex=.md}
+
+all: clean history optimize markdown 
 
 history:
 	./latex-git-log --author --width=5 > ./conteudo/commit_log.tex
@@ -100,3 +109,12 @@ configure:
 #	grep '^%' *.tex
 	
 .SILENT:
+
+%.md : %.tex
+	@echo "Índice:\n--------\n" > _Sidebar.md
+	@echo "Updating " $@
+	# pandoc -s $^ -o $@
+	@echo "[$(notdir $*)]($*)" >> _Sidebar.md
+
+
+markdown: $(MD_FILES)

@@ -1,6 +1,7 @@
 # Created by https://www.gitignore.io
 
 *.pdf
+conteudo/commit_log.tex
 
 ### LaTeX ###
 *.acn
